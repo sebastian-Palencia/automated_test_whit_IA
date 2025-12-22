@@ -1,6 +1,11 @@
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 import os
+from behavex_images import image_attachments
+from behavex_images.image_attachments import AttachmentsCondition
+
+
+
 
 def before_scenario(context, scenario):
     # 1. Prioridad: Variables de Entorno (Docker), luego behave.ini (context.config), luego default 'local'
@@ -42,3 +47,10 @@ def before_scenario(context, scenario):
 def after_scenario(context, scenario):
     if hasattr(context, 'driver'):
         context.driver.quit()
+
+def after_step(context, step):
+    if step.status == 'failed':
+        try:
+            image_attachments.attach_image_binary(context, context.driver.get_screenshot_as_png())
+        except Exception as ex:
+            logger.error(f"Error al adjuntar captura en after_step: {ex}")
