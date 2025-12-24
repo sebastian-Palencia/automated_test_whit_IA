@@ -27,4 +27,26 @@ def step_impl(context):
     title_text = context.inventory_page.get_title_text()
     assert title_text.upper() == "PRODUCTS", \
         f"Expected title 'PRODUCTS', but found '{title_text}'"
-    
+
+@then('I should see an error message "{error_message}"')
+def step_impl(context, error_message):
+    context.inventory_page = InventoryPage(context.driver)
+
+    actual_message = context.inventory_page.get_error_message()
+    assert actual_message == error_message, \
+        f"Error incorrecto: Esperaba '{error_message}' pero obtuve '{actual_message}'"
+
+@when('I enter the username "" and the password "{password}"')
+def step_impl_username_empty(context, password):
+    context.login_page.enter_username("")
+    context.login_page.enter_password(password)
+
+@when('I enter the username "{user}" and the password ""')
+def step_impl_password_empty(context, user):
+    context.login_page.enter_username(user)
+    context.login_page.enter_password("")
+
+@when('I enter the username "" and the password ""')
+def step_impl_both_empty(context):
+    context.login_page.enter_username("")
+    context.login_page.enter_password("")

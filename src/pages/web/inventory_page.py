@@ -8,6 +8,7 @@ class InventoryPage:
 
     # Locators
     TITLE_SPAN = (By.CLASS_NAME, "title")
+    ERROR_SPAN = (By.CSS_SELECTOR, "h3[data-test='error']")
 
     def get_current_url(self):
         """Returns the current page URL."""
@@ -20,3 +21,7 @@ class InventoryPage:
     def is_on_products_page(self):
         """Checks if the user is on the products page based on URL."""
         return "inventory.html" in self.get_current_url()
+    
+    def get_error_message(self):
+        """Return the text of error"""
+        return self.driver.find_element(*self.ERROR_SPAN).text
