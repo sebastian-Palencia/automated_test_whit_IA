@@ -1,7 +1,7 @@
 version: '3.8'
 services:
   selenium-hub:
-    image: selenium/hub:4.9.1-20230508
+    image: selenium/hub:4.16.1
     container_name: selenium-hub
     ports:
       - "4442:4442"
@@ -19,14 +19,15 @@ services:
     restart: always
 
   chrome:
-    image: selenium/node-chrome:4.10.0
+    image: selenium/node-chrome:4.16.1
     shm_size: '2gb'
     depends_on:
-      - selenium-hub
+      selenium-hub:
+        condition: service_healthy
     environment:
       - SE_EVENT_BUS_HOST=selenium-hub
-      - SE_EVENT_BUS_PUBLISH_PORT=4442 # <-- Cambiado de 4042 a 4442
-      - SE_EVENT_BUS_SUBSCRIBE_PORT=4443 # <-- Cambiado de 4043 a 4443
+      - SE_EVENT_BUS_PUBLISH_PORT=4442
+      - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
       - SE_NODE_MAX_SESSIONS=2
       - SE_NODE_OVERRIDE_MAX_SESSIONS=true
 
