@@ -10,7 +10,6 @@ packages = [{include = "src"}]
 python = "^3.11"
 behave = "*"
 behavex = "*"
-behavex-images = "*"
 selenium = "*"
 webdriver-manager = "*"
 
