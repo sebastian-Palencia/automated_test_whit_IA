@@ -25,3 +25,13 @@ class InventoryPage:
     def get_error_message(self):
         """Return the text of error"""
         return self.driver.find_element(*self.ERROR_SPAN).text
+
+    def add_item_to_cart(self, item_name):
+        """Adds a specific item to the cart by its name."""
+        item_slug = item_name.lower().replace(" ", "-")
+        add_to_cart_button_id = f"add-to-cart-{item_slug}"
+        self.driver.find_element(By.ID, add_to_cart_button_id).click()
+        
+    def go_to_cart(self):
+        """Navigates to the shopping cart."""
+        self.driver.find_element(By.CLASS_NAME, "shopping_cart_link").click()
