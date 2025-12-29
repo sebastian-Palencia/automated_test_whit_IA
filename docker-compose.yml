@@ -24,6 +24,13 @@ services:
     depends_on:
       selenium-hub:
         condition: service_healthy
+    restart: always
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:5555" ]
+      interval: 10s
+      retries: 5
+      start_period: 10s
+      timeout: 5s
     environment:
       - SE_EVENT_BUS_HOST=selenium-hub
       - SE_EVENT_BUS_PUBLISH_PORT=4442
@@ -39,6 +46,8 @@ services:
     environment:
       - execution_mode=remote
       - SELENIUM_GRID_URL=http://selenium-hub:4444/wd/hub
+      - GEMINI_API_KEY=AIzaSyD3iMdxHOzWrqRfs-LtCtRDrJlhuxI2x9w
+      - PYTHONPATH=/app
     volumes:
       - .:/app
       - ./output:/app/output

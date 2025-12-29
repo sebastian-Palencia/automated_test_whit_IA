@@ -13,14 +13,15 @@ RUN pip install poetry
 
 COPY pyproject.toml poetry.lock ./
 
+COPY README.md ./
+COPY src ./src
 
 RUN poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi --no-root
-
+    && poetry install --no-interaction --no-ansi
 
 COPY . .
 
-ENV EXECUTION_MODE=remote
+ENV execution_mode=remote
 ENV HEADLESS=true
 
 CMD ["poetry", "run", "behave", "features"]

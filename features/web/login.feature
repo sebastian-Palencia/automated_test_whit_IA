@@ -5,6 +5,6 @@ Feature: Login Functionality
 
   Scenario: Successful Login
     Given I access the SauceDemo login page "https://www.saucedemo.com/"
-    When I enter the username "standard_user" and the password "secret_sauce"
+    When I enter the username "standard_user" and the password "secret_saucedscdscsdc"
     And I click the login button
     Then I should be redirected to the products page
