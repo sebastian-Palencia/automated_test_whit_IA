@@ -29,6 +29,22 @@ files = [
 ]
 
 [[package]]
+name = "appium-python-client"
+version = "5.2.4"
+description = "Python client for Appium"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+files = [
+    {file = "appium_python_client-5.2.4-py3-none-any.whl", hash = "sha256:1c8ccdc1b6e5c88e9835f4d81d338cae574e74114a85d5ffaa049d9b0fb4c32a"},
+    {file = "appium_python_client-5.2.4.tar.gz", hash = "sha256:eafeee9ff1ad8ac3052d2f706dca5cb52ebf51b5335f1f7102c71a663ee18c13"},
+]
+
+[package.dependencies]
+selenium = ">=4.26,<5.0"
+typing-extensions = ">=4.13,<5.0"
+
+[[package]]
 name = "attrs"
 version = "25.4.0"
 description = "Classes Without Boilerplate"
@@ -1650,4 +1666,4 @@ h11 = ">=0.16.0,<1"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "ef6d633076293527e92ef80798b475533b4fa17690ca49ff4690bc7992c6e903"
+content-hash = "9c8444a0197abdf5e31dbdfd1753965152c00c16a9467065f6648845b4fa7ce5"
