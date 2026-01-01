@@ -1,4 +1,4 @@
-# 🤖 AI-Powered Hybrid Test Automation Framework
+# AI-Powered Hybrid Test Automation Framework
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
 ![Behave](https://img.shields.io/badge/BDD-Behave-green)
@@ -7,13 +7,13 @@
 ![Docker](https://img.shields.io/badge/Infrastructure-Docker-2496ED?logo=docker&logoColor=white)
 ![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=google&logoColor=white)
 
-## 📋 Overview
+## Overview
 
 This is a hybrid **Test Automation Framework** designed to validate both **Web** and **Mobile** applications within a single codebase. It implements the **Page Object Model (POM)** pattern for maintainability and **Behavior Driven Development (BDD)** to ensure clear communication between technical and non-technical team members.
 
 A standout feature is the **AI-Driven Failure Analysis**. When a test fails, the framework captures a screenshot, sends it along with the error log to **Google Gemini AI**, and automatically attaches a structured diagnosis (Cause, Type, Fix) to the final report.
 
-## ✨ Key Features
+## Key Features
 
 -   **Unified Hybrid Execution**: Runs Selenium (Web) and Appium (Android) tests from the same repository.
 -   **🧠 AI Diagnostics**: Uses computer vision to analyze the root cause of failures, identifying UI issues that standard logs might miss.
@@ -21,7 +21,7 @@ A standout feature is the **AI-Driven Failure Analysis**. When a test fails, the
 -   **🔄 Smart Resource Management**: Includes an auto-healing mechanism that automatically cleans up Docker containers and Appium sessions after execution, preventing resource leaks.
 -   **📊 Advanced Reporting**: Generates detailed HTML reports via **BehaveX**, featuring embedded screenshots, logs, and AI insights.
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 graph TD
@@ -39,21 +39,16 @@ graph TD
     K --> L["HTML Report"]
     end
 
-    subgraph "Auto-Cleanup"
-    M["Execution End"] --> N{"Check Resources"}
-    N -->|Web| O["Docker Compose Down"]
-    N -->|Mobile| P["Kill Appium Process"]
-    end
 ```
 
-## 💡 Technical Decisions
+## Technical Decisions
 
 -   **Python**: Chosen for its simplicity and powerful libraries for automation and AI integration.
 -   **Behave**: Enables BDD, allowing tests to be written in natural language (Gherkin).
 -   **Docker**: Ensures the test environment (browsers, drivers) is identical across all machines, eliminating "it works on my machine" issues.
 -   **Gemini AI**: Unlike text-only models, Gemini Vision can "see" the UI, detecting visual errors (popups, overlays) that traditional logs often miss.
 
-## 🚀 Setup & Installation
+## Setup & Installation
 
 ### Prerequisites
 
@@ -82,7 +77,7 @@ graph TD
     HEADLESS=false
     ```
 
-## 🏃‍♂️ Execution Guide
+## Execution Guide
 
 ### 🌐 Web Testing (Selenium Grid)
 The framework uses Docker for the web infrastructure. The environment is automatically cleaned up after execution.
@@ -113,7 +108,7 @@ If a test fails, the report will include an AI-generated diagnosis:
 >
 > ► **FIX**: Use `standard_user` instead of `locked_out_user` in the data file.
 
-## 📂 Project Structure
+## Project Structure
 
 ```plaintext
 .
