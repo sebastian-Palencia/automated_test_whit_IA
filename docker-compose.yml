@@ -46,7 +46,7 @@ services:
     environment:
       - execution_mode=remote
       - SELENIUM_GRID_URL=http://selenium-hub:4444/wd/hub
-      - GEMINI_API_KEY=AIzaSyD3iMdxHOzWrqRfs-LtCtRDrJlhuxI2x9w
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
       - PYTHONPATH=/app
     volumes:
       - .:/app

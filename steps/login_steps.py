@@ -1,7 +1,7 @@
 from behave import given, when, then
 from src.pages.web.login_page import LoginPage
 from src.pages.web.inventory_page import InventoryPage
-from selenium.webdriver.common.by import By
+
 
 @given('I access the SauceDemo login page "{url}"')
 def step_impl(context, url):

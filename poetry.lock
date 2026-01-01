@@ -1666,4 +1666,4 @@ h11 = ">=0.16.0,<1"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "9c8444a0197abdf5e31dbdfd1753965152c00c16a9467065f6648845b4fa7ce5"
+content-hash = "f11e895427d9363a667f5bdcad789c7580ae463a98c219bf46815c10e90e376a"
