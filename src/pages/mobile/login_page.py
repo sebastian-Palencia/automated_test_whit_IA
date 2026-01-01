@@ -23,5 +23,7 @@ class MobileLoginPage:
         self.driver.find_element(*self.LOGIN_BUTTON).click()
 
     def is_login_successful(self):
-        # Si aparece el título de productos, el login sirvió
-        return self.wait.until(EC.presence_of_element_located(self.PRODUCT_TITLE)).is_displayed()
+        try:
+            return self.wait.until(EC.presence_of_element_located(self.PRODUCT_TITLE)).is_displayed()
+        except Exception:
+            return False

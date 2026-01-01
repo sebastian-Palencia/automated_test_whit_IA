@@ -10,6 +10,7 @@ from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
 from appium import webdriver as mobile_driver
 from appium.options.android import UiAutomator2Options
+from src.pages.mobile.login_page import MobileLoginPage
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -33,11 +34,13 @@ def before_scenario(context, scenario):
         options.set_capability("appium:appWaitDuration", 20000)
         
         options.set_capability("appium:ignoreHiddenApiPolicyError", True)
-        options.set_capability("appium:noReset", True)
+        options.set_capability("appium:noReset", False)
         
         context.driver = mobile_driver.Remote("http://127.0.0.1:4723", options=options)
         context.platform = "mobile"
         context.driver.implicitly_wait(10)
+
+        context.login_page = MobileLoginPage(context.driver)
     else:
         execution_mode = os.environ.get('execution_mode', 
                          context.config.userdata.get('execution_mode', 'local'))
@@ -76,7 +79,8 @@ def after_step(context, step):
                 logger.info("Capture of screenshot completed.")
                 try:
                     logger.info("Starting AI analysis of the failure...")
-                    temp_path = f"output/step_error_{step.name.replace(' ', '_')[:30]}.png"
+                    clean_step_name = step.name.replace(' ', '_').replace('"', '').replace(':', '')[:30]
+                    temp_path = f"output/step_error_{clean_step_name}.png"
                     with open(temp_path, 'wb') as f:
                         f.write(screenshot_bytes)
 

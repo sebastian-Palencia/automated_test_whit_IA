@@ -31,3 +31,7 @@ def step_impl(context):
 @when('I click the login button on the mobile device')
 def step_impl(context):
     context.login_page.click_login()
+
+@then('I should NOT see the products screen in the mobile app')
+def step_impl(context):
+    assert not context.login_page.is_login_successful(), "Expected NOT to see products screen in the mobile app"
