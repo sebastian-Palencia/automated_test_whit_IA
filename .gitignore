@@ -37,7 +37,6 @@ venv.bak/
 
 # Behave
 output/
-output_mobile/
 behave.log
 rerun.txt
 

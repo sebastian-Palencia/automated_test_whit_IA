@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite time="42.3621129989624" tests='3' skipped='0'
+name="Mobilemobile_Login_Additional" failures='2' errors='0'><testcase time="27.590357780456543" name="Invalid_Login_With_Wrong_Password" status="passed"
+         classname="Additional_Mobile_Login_Scenarios"><system-out>
+            <![CDATA[
+            @scenario.begin
+                @mobile
+                scenario: Invalid login with wrong password
+                given I access the Swag Labs mobile app ... Status.passed in 1.804s 
+                when I click the slider bar on the mobile device ... Status.passed in 0.1491s 
+                when I click the login button on the slider bar on the mobile device ... Status.passed in 1.932s 
+                when I should see the login page on the mobile device ... Status.passed in 0.9812s 
+                when I enter the username "alice@example.com" and password "wrongpass" on the mobile device ... Status.passed in 0.8378s 
+                when I click the login button on the mobile device ... Status.passed in 1.139s 
+                then I should NOT see the products screen in the mobile app ... Status.passed in 20.75s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase><testcase time="7.311704874038696" name="Empty_Credentials_On_Mobile" status="failed"
+         classname="Additional_Mobile_Login_Scenarios"><failure type="Assertionerror" message="Expected NOT to see products screen in the mobile app">
+                        <![CDATA[ Failing step: then I should NOT see the products screen in the mobile app ... Status.failed in 1.55s  Location:Featuresmobilemobile_Login_Additional.Feature
+                         File "C:\Users\ASUS\AppData\Local\pypoetry\Cache\virtualenvs\automated-test-whit-ia-ZC2-t2RD-py3.11\Lib\site-packages\behave\model.py", line 1991, in run
+    match.run(runner.context)
+
+                  File "C:\Users\ASUS\AppData\Local\pypoetry\Cache\virtualenvs\automated-test-whit-ia-ZC2-t2RD-py3.11\Lib\site-packages\behave\matchers.py", line 105, in run
+    self.func(context, *args, **kwargs)
+
+                  File "steps\mobile_login_steps.py", line 37, in step_impl
+    assert not context.login_page.is_login_successful(), "Expected NOT to see products screen in the mobile app"
+                        ]]>
+                    </failure><system-out>
+            <![CDATA[
+            @scenario.begin
+                @mobile
+                scenario: Empty credentials on mobile
+                given I access the Swag Labs mobile app ... Status.passed in 1.641s 
+                when I click the slider bar on the mobile device ... Status.passed in 0.1295s 
+                when I click the login button on the slider bar on the mobile device ... Status.passed in 1.505s 
+                when I should see the login page on the mobile device ... Status.passed in 0.8907s 
+                when I enter the username "" and password "" on the mobile device ... Status.passed in 0.8682s 
+                when I click the login button on the mobile device ... Status.passed in 0.7275s 
+                then I should NOT see the products screen in the mobile app ... Status.failed in 1.55s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase><testcase time="7.460050344467163" name="Locked_Out_User_Attempt_(Mobile)" status="failed"
+         classname="Additional_Mobile_Login_Scenarios"><failure type="Assertionerror" message="Expected NOT to see products screen in the mobile app">
+                        <![CDATA[ Failing step: then I should NOT see the products screen in the mobile app ... Status.failed in 1.55s  Location:Featuresmobilemobile_Login_Additional.Feature
+                         File "C:\Users\ASUS\AppData\Local\pypoetry\Cache\virtualenvs\automated-test-whit-ia-ZC2-t2RD-py3.11\Lib\site-packages\behave\model.py", line 1991, in run
+    match.run(runner.context)
+
+                  File "C:\Users\ASUS\AppData\Local\pypoetry\Cache\virtualenvs\automated-test-whit-ia-ZC2-t2RD-py3.11\Lib\site-packages\behave\matchers.py", line 105, in run
+    self.func(context, *args, **kwargs)
+
+                  File "steps\mobile_login_steps.py", line 37, in step_impl
+    assert not context.login_page.is_login_successful(), "Expected NOT to see products screen in the mobile app"
+                        ]]>
+                    </failure><system-out>
+            <![CDATA[
+            @scenario.begin
+                @mobile
+                scenario: Locked out user attempt (mobile)
+                given I access the Swag Labs mobile app ... Status.passed in 1.685s 
+                when I click the slider bar on the mobile device ... Status.passed in 0.1426s 
+                when I click the login button on the slider bar on the mobile device ... Status.passed in 1.513s 
+                when I should see the login page on the mobile device ... Status.passed in 0.8613s 
+                when I enter the username "locked_out_user" and password "secret_sauce" on the mobile device ... Status.passed in 0.8389s 
+                when I click the login button on the mobile device ... Status.passed in 0.8689s 
+                then I should NOT see the products screen in the mobile app ... Status.failed in 1.55s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase></testsuite>

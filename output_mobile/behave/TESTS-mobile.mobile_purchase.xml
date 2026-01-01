@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite time="34.228487491607666" tests='1' skipped='0'
+name="Mobilemobile_Purchase" failures='0' errors='0'><testcase time="34.228487491607666" name="Successful_Purchase_On_Mobile_App" status="passed"
+         classname="Purchase_Flow_On_Mobile_App"><system-out>
+            <![CDATA[
+            @scenario.begin
+                @mobile   @mobile_purchase
+                scenario: Successful Purchase on Mobile App
+                given I access the Swag Labs mobile app ... Status.passed in 1.678s 
+                when I click the slider bar on the mobile device ... Status.passed in 0.12s 
+                when I click the login button on the slider bar on the mobile device ... Status.passed in 1.48s 
+                when I enter the username "bod@example.com" and password "10203040" on the mobile device ... Status.passed in 1.695s 
+                when I click the login button on the mobile device ... Status.passed in 0.6914s 
+                then I should see the products screen in the mobile app ... Status.passed in 1.568s 
+                when I click the product "1" ... Status.passed in 0.929s 
+                when I click the add to cart button on the mobile device ... Status.passed in 1.221s 
+                when I click the add to cart button on the mobile device ... Status.passed in 1.095s 
+                when I click the slider bar on the mobile device ... Status.passed in 0.7588s 
+                when I click the catalog button on the mobile device ... Status.passed in 1.583s 
+                when I go to the shopping cart on the mobile device ... Status.passed in 1.313s 
+                when I click the checkout button on the mobile device ... Status.passed in 1.161s 
+                    |full_name|address_line1|address_line2|city|state|zip_code|country
+                    |John|calle123|calle234|bogota|Cundinamarca|110111|Colombia
+                when I enter my shipping information on the mobile device: ... Status.passed in 9.564s 
+                when I click the continue button on the mobile device ... Status.passed in 1.707s 
+                    |full_name|card_number|card_expiry|card_cvv
+                    |John Doe|1234567890|12/25|123
+                when I enter the payment information on the mobile device: ... Status.passed in 4.407s 
+                when I click the review order button on the mobile device ... Status.passed in 0.9136s 
+                when I click the place order button on the mobile device ... Status.passed in 1.452s 
+                then I should see the order confirmation with message "Checkout Complete" on the mobile device ... Status.passed in 0.8907s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase></testsuite>

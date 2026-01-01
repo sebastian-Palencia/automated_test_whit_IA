@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite time="23.119017601013184" tests='1' skipped='0'
+name="Mobilemobile_Login" failures='0' errors='0'><testcase time="23.119017601013184" name="Successful_Login_On_Mobile_App" status="passed"
+         classname="Login_App_Mobile_Swag_Labs"><system-out>
+            <![CDATA[
+            @scenario.begin
+                @mobile
+                scenario: Successful Login on Mobile App
+                given I access the Swag Labs mobile app ... Status.passed in 17.2s 
+                when I click the slider bar on the mobile device ... Status.passed in 0.2174s 
+                when I click the login button on the slider bar on the mobile device ... Status.passed in 1.505s 
+                when I should see the login page on the mobile device ... Status.passed in 0.9589s 
+                when I enter the username "bod@example.com" and password "10203040" on the mobile device ... Status.passed in 0.9317s 
+                when I click the login button on the mobile device ... Status.passed in 0.7143s 
+                then I should see the products screen in the mobile app ... Status.passed in 1.59s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase></testsuite>
