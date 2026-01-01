@@ -62,7 +62,7 @@ graph TD
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/automated-test-with-ai.git
+    git clone https://github.com/sebastian-Palencia/automated_test_whit_IA.git
     cd automated-test-with-ai
     ```
 
