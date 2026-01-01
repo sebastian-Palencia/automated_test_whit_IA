@@ -25,24 +25,24 @@ A standout feature is the **AI-Driven Failure Analysis**. When a test fails, the
 
 ```mermaid
 graph TD
-    A[Features (Gherkin)] --> B[Step Definitions]
-    B --> C[Page Objects (POM)]
-    C --> D[Driver Factory (environment.py)]
-    D --> E{Platform}
-    E -->|Web| F[Selenium Grid / Docker]
-    E -->|Mobile| G[Appium Server]
+    A["Features (Gherkin)"] --> B["Step Definitions"]
+    B --> C["Page Objects (POM)"]
+    C --> D["Driver Factory (environment.py)"]
+    D --> E{"Platform"}
+    E -->|Web| F["Selenium Grid / Docker"]
+    E -->|Mobile| G["Appium Server"]
     
     subgraph "Failure Handling & AI"
-    H[Test Failure] --> I[Capture Screenshot]
-    I --> J[Google Gemini Vision API]
-    J --> K[Analysis (Cause/Fix)]
-    K --> L[HTML Report]
+    H["Test Failure"] --> I["Capture Screenshot"]
+    I --> J["Google Gemini Vision API"]
+    J --> K["Analysis (Cause/Fix)"]
+    K --> L["HTML Report"]
     end
 
     subgraph "Auto-Cleanup"
-    M[Execution End] --> N{Check Resources}
-    N -->|Web| O[Docker Compose Down]
-    N -->|Mobile| P[Kill Appium Process]
+    M["Execution End"] --> N{"Check Resources"}
+    N -->|Web| O["Docker Compose Down"]
+    N -->|Mobile| P["Kill Appium Process"]
     end
 ```
 
