@@ -31,14 +31,15 @@ graph TD
     D --> E{"Platform"}
     E -->|Web| F["Selenium Grid / Docker"]
     E -->|Mobile| G["Appium Server"]
-    
+```
+```mermaid
+graph TD
     subgraph "Failure Handling & AI"
     H["Test Failure"] --> I["Capture Screenshot"]
     I --> J["Google Gemini Vision API"]
     J --> K["Analysis (Cause/Fix)"]
     K --> L["HTML Report"]
     end
-
 ```
 
 ## Technical Decisions
