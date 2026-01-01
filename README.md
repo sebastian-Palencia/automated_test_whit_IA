@@ -1,4 +1,4 @@
-# AI-Powered Hybrid Test Automation Framework
+# 🤖 AI-Powered Hybrid Test Automation Framework
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
 ![Behave](https://img.shields.io/badge/BDD-Behave-green)
@@ -7,102 +7,129 @@
 ![Docker](https://img.shields.io/badge/Infrastructure-Docker-2496ED?logo=docker&logoColor=white)
 ![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=google&logoColor=white)
 
-## 📋 Resumen (Overview)
+## 📋 Overview
 
-Este proyecto es un **Framework de Automatización de Pruebas** híbrido, diseñado para validar aplicaciones **Web** y **Móviles** de manera unificada. Utiliza el patrón de diseño **Page Object Model (POM)** y **Behavior Driven Development (BDD)** para garantizar la escalabilidad y mantenibilidad del código.
+This is a hybrid **Test Automation Framework** designed to validate both **Web** and **Mobile** applications within a single codebase. It implements the **Page Object Model (POM)** pattern for maintainability and **Behavior Driven Development (BDD)** to ensure clear communication between technical and non-technical team members.
 
-La joya de la corona de este framework es su **Análisis de Fallos impulsado por IA**. Cuando una prueba falla, el sistema captura automáticamente una pantalla de la interfaz (Web o App), la procesa y la envía junto con el log de error a **Google Gemini AI**. La IA devuelve un diagnóstico estructurado (Causa, Tipo y Solución) que se adjunta automáticamente al reporte final.
+A standout feature is the **AI-Driven Failure Analysis**. When a test fails, the framework captures a screenshot, sends it along with the error log to **Google Gemini AI**, and automatically attaches a structured diagnosis (Cause, Type, Fix) to the final report.
 
-## ✨ Características Principales
+## ✨ Key Features
 
-- 🌐 **Ejecución Híbrida Unificada**: Soporte nativo para Selenium (Web) y Appium (Android) en un solo repositorio.
-- 🧠 **Diagnóstico con IA**: Análisis inteligente de la causa raíz mediante visión artificial para reducir el tiempo de debug.
-- 🐳 **Infraestructura con Docker**: Orquestación de Selenium Grid (Hub + Nodes) mediante Docker Compose para pruebas paralelas y escalables.
-- 📱 **Mobile Ready**: Configuración optimizada para dispositivos Android físicos, manejando reinicios de sesión y esperas dinámicas de actividades.
-- 📊 **Reportes de Alto Nivel**: Integración con **BehaveX** para generar reportes HTML detallados con evidencia fotográfica e insights de IA.
+-   **Unified Hybrid Execution**: Runs Selenium (Web) and Appium (Android) tests from the same repository.
+-   **🧠 AI Diagnostics**: Uses computer vision to analyze the root cause of failures, identifying UI issues that standard logs might miss.
+-   **🐳 Docker Infrastructure**: Orchestrates a Selenium Grid (Hub + Nodes) using Docker Compose for consistent, isolated execution environments.
+-   **🔄 Smart Resource Management**: Includes an auto-healing mechanism that automatically cleans up Docker containers and Appium sessions after execution, preventing resource leaks.
+-   **📊 Advanced Reporting**: Generates detailed HTML reports via **BehaveX**, featuring embedded screenshots, logs, and AI insights.
 
-## 💡 Decisiones Técnicas
+## 🏗️ Architecture
 
-- **Por qué Python?**: Por su simplicidad y robusto ecosistema para IA y automatización.
-- **Por qué Behave?**: Facilita la colaboración entre QA, Devs y Product Owners mediante lenguaje natural (Gherkin).
-- **Por qué Docker?**: Garantiza que las pruebas se ejecuten en un entorno idéntico (navegadores, versiones) independientemente de la máquina del desarrollador.
-- **Por qué Gemini AI?**: A diferencia de modelos de solo texto, Gemini Vision puede "ver" la interfaz, identificando errores visuales (popups, elementos superpuestos) que los logs tradicionales no muestran.
+```mermaid
+graph TD
+    A[Features (Gherkin)] --> B[Step Definitions]
+    B --> C[Page Objects (POM)]
+    C --> D[Driver Factory (environment.py)]
+    D --> E{Platform}
+    E -->|Web| F[Selenium Grid / Docker]
+    E -->|Mobile| G[Appium Server]
+    
+    subgraph "Failure Handling & AI"
+    H[Test Failure] --> I[Capture Screenshot]
+    I --> J[Google Gemini Vision API]
+    J --> K[Analysis (Cause/Fix)]
+    K --> L[HTML Report]
+    end
 
-## 🚀 Instalación y Configuración
+    subgraph "Auto-Cleanup"
+    M[Execution End] --> N{Check Resources}
+    N -->|Web| O[Docker Compose Down]
+    N -->|Mobile| P[Kill Appium Process]
+    end
+```
 
-### Requisitos Previos
-- **Python 3.11+**
-- **Docker & Docker Compose**
-- **Poetry** (Gestión de dependencias)
-- **Appium Server & Android SDK** (para pruebas móviles)
+## 💡 Technical Decisions
 
-### Configuración del Entorno
+-   **Python**: Chosen for its simplicity and powerful libraries for automation and AI integration.
+-   **Behave**: Enables BDD, allowing tests to be written in natural language (Gherkin).
+-   **Docker**: Ensures the test environment (browsers, drivers) is identical across all machines, eliminating "it works on my machine" issues.
+-   **Gemini AI**: Unlike text-only models, Gemini Vision can "see" the UI, detecting visual errors (popups, overlays) that traditional logs often miss.
 
-1.  **Clonar el repositorio:**
+## 🚀 Setup & Installation
+
+### Prerequisites
+
+-   **Python 3.11+**
+-   **Docker & Docker Compose**
+-   **Poetry** (Dependency Management)
+-   **Appium Server & Android SDK** (for mobile testing)
+
+### Installation
+
+1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/tu-usuario/automated-test-with-ai.git
+    git clone https://github.com/your-username/automated-test-with-ai.git
     cd automated-test-with-ai
     ```
 
-2.  **Instalar dependencias con Poetry:**
+2.  **Install dependencies:**
     ```bash
     poetry install
     ```
 
-3.  **Configurar variables secretas:**
-    Crea un archivo `.env` en la raíz del proyecto:
+3.  **Configure Environment:**
+    Create a `.env` file in the root directory:
     ```ini
-    GEMINI_API_KEY=tu_api_key_aqui
+    GEMINI_API_KEY=your_api_key_here
     HEADLESS=false
     ```
 
-## 🏃‍♂️ Guía de Ejecución
+## 🏃‍♂️ Execution Guide
 
-### 🌐 Pruebas Web (Selenium Grid)
-El framework utiliza Docker para la infraestructura Web.
+### 🌐 Web Testing (Selenium Grid)
+The framework uses Docker for the web infrastructure. The environment is automatically cleaned up after execution.
 
 ```bash
-# Levanta el Grid y ejecuta los tests
+# Starts the Grid, runs tests, and cleans up
 docker-compose up -d
+poetry run behavex features/web -t web --output-folder=output_web -D execution_mode=remote
 ```
 
-### 📱 Pruebas Móviles (Appium)
-Asegúrate de tener el servidor de Appium activo y tu dispositivo conectado.
+### 📱 Mobile Testing (Appium)
+Ensure your Appium server is running and a device/emulator is connected.
 
 ```bash
-# Ejecuta los tests
+# Runs tests (Appium process is auto-closed on finish)
 poetry run behavex features/mobile -t mobile --output-folder=output_mobile
 ```
 
-## 🧠 Ejemplo de Análisis de IA
+## 🧠 AI Analysis Example
 
-En caso de fallo, el reporte incluirá una sección como esta:
+If a test fails, the report will include an AI-generated diagnosis:
 
 > **AI Analysis:**
 >
-> ► **CAUSE**: Se detectó un mensaje de error "User is locked out" en la pantalla de login.
+> ► **CAUSE**: Error message "User is locked out" detected on the login screen.
 >
 > ► **TYPE**: Test Data Issue.
 >
-> ► **FIX**: Utilizar el usuario `standard_user` en lugar de `locked_out_user` en el archivo de datos.
+> ► **FIX**: Use `standard_user` instead of `locked_out_user` in the data file.
 
-## 📂 Estructura de Carpetas
+## 📂 Project Structure
 
 ```plaintext
 .
-├── features/               # Archivos de texto Gherkin (Tests)
-│   ├── mobile/             # Scenarios para App Android
-│   ├── web/                # Scenarios para Navegador Web
-│   └── steps/              # Step Definitions (Código que ejecuta los pasos)
+├── features/               # Gherkin Feature Files (Tests)
+│   ├── mobile/             # Android Scenarios
+│   ├── web/                # Web Scenarios
+│   └── steps/              # Step Definitions (Implementation)
 ├── src/
-│   ├── pages/              # Page Objects (Encapsulamiento de UI)
+│   ├── pages/              # Page Objects (UI Encapsulation)
 │   │   ├── mobile/
 │   │   └── web/
-│   └── utils/              # Utilidades (Cliente IA, Helpers)
+│   └── utils/              # Utilities (AI Client, Helpers)
 ├── environment.py          # Hooks (Setup, Teardown, Auto-Cleanup)
-├── docker-compose.yml      # Orquestación de Selenium Grid
-└── pyproject.toml          # Gestión de dependencias
+├── docker-compose.yml      # Selenium Grid Orchestration
+└── pyproject.toml          # Dependency Management
 ```
 
 ---
-*Sebastian Palencia QA Automation - 2026*
+*Developed by Sebastian Palencia - QA Automation Engineer - 2026*
