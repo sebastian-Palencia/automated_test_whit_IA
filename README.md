@@ -1,4 +1,4 @@
-# 🤖 AI-Powered Hybrid Test Automation Framework
+# AI-Powered Hybrid Test Automation Framework
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
 ![Behave](https://img.shields.io/badge/BDD-Behave-green)
@@ -18,34 +18,8 @@ La joya de la corona de este framework es su **Análisis de Fallos impulsado por
 - 🌐 **Ejecución Híbrida Unificada**: Soporte nativo para Selenium (Web) y Appium (Android) en un solo repositorio.
 - 🧠 **Diagnóstico con IA**: Análisis inteligente de la causa raíz mediante visión artificial para reducir el tiempo de debug.
 - 🐳 **Infraestructura con Docker**: Orquestación de Selenium Grid (Hub + Nodes) mediante Docker Compose para pruebas paralelas y escalables.
-- 🔄 **Gestión Inteligente de Recursos**: Sistema de *Auto-Healing* que limpia automáticamente contenedores Docker y procesos de Appium al finalizar la ejecución, evitando conflictos de puertos y consumo de memoria.
 - 📱 **Mobile Ready**: Configuración optimizada para dispositivos Android físicos, manejando reinicios de sesión y esperas dinámicas de actividades.
 - 📊 **Reportes de Alto Nivel**: Integración con **BehaveX** para generar reportes HTML detallados con evidencia fotográfica e insights de IA.
-
-## 🏗️ Arquitectura del Framework
-
-```mermaid
-graph TD
-    A[Features (Gherkin)] --> B[Step Definitions]
-    B --> C[Page Objects (POM)]
-    C --> D[Driver Factory (environment.py)]
-    D --> E{Plataforma}
-    E -->|Web| F[Selenium Grid / Docker]
-    E -->|Mobile| G[Appium Server]
-    
-    subgraph "Gestión de Fallos & IA"
-    H[Fallo Detectado] --> I[Captura de Pantalla]
-    I --> J[Google Gemini Vision API]
-    J --> K[Análisis (Causa/Solución)]
-    K --> L[Reporte HTML]
-    end
-
-    subgraph "Auto-Cleanup"
-    M[Fin de Ejecución] --> N{Check Resources}
-    N -->|Web| O[Docker Compose Down]
-    N -->|Mobile| P[Kill Appium Process]
-    end
-```
 
 ## 💡 Decisiones Técnicas
 
@@ -85,19 +59,18 @@ graph TD
 ## 🏃‍♂️ Guía de Ejecución
 
 ### 🌐 Pruebas Web (Selenium Grid)
-El framework utiliza Docker para la infraestructura Web. Al finalizar, el entorno se limpia automáticamente.
+El framework utiliza Docker para la infraestructura Web.
 
 ```bash
 # Levanta el Grid y ejecuta los tests
 docker-compose up -d
-poetry run behavex features/web -t web --output-folder=output_web -D execution_mode=remote
 ```
 
 ### 📱 Pruebas Móviles (Appium)
 Asegúrate de tener el servidor de Appium activo y tu dispositivo conectado.
 
 ```bash
-# Ejecuta los tests (Appium se cerrará automáticamente al terminar)
+# Ejecuta los tests
 poetry run behavex features/mobile -t mobile --output-folder=output_mobile
 ```
 
@@ -132,4 +105,4 @@ En caso de fallo, el reporte incluirá una sección como esta:
 ```
 
 ---
-*Desarrollado con ❤️ para el ecosistema QA Automation - 2026*
+*Sebastian Palencia QA Automation - 2026*
