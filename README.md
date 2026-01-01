@@ -115,13 +115,13 @@ If a test fails, the report will include an AI-generated diagnosis:
 .
 ├── features/               # Gherkin Feature Files (Tests)
 │   ├── mobile/             # Android Scenarios
-│   ├── web/                # Web Scenarios
-│   └── steps/              # Step Definitions (Implementation)
+│   └── web/                # Web Scenarios
 ├── src/
 │   ├── pages/              # Page Objects (UI Encapsulation)
 │   │   ├── mobile/
 │   │   └── web/
 │   └── utils/              # Utilities (AI Client, Helpers)
+├── steps/              # Step Definitions (Implementation)
 ├── environment.py          # Hooks (Setup, Teardown, Auto-Cleanup)
 ├── docker-compose.yml      # Selenium Grid Orchestration
 └── pyproject.toml          # Dependency Management
