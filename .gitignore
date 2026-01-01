@@ -36,7 +36,6 @@ env.bak/
 venv.bak/
 
 # Behave
-output/
 behave.log
 rerun.txt
 

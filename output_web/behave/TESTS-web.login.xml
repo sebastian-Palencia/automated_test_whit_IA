@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite time="1.0003843307495117" tests='1' skipped='0'
+name="Weblogin" failures='0' errors='0'><testcase time="1.0003843307495117" name="Successful_Login" status="passed"
+         classname="Login_Functionality" >
+            <system-out>
+            <![CDATA[
+            @scenario.begin
+                
+                scenario: Successful Login
+e                given I access the SauceDemo login page "https://www.saucedemo.com/" ... passed in 0.5563s 
+                when I enter the username "standard_user" and the password "secret_sauce" ... passed in 0.2908s 
+                when I click the login button ... passed in 0.1042s 
+                then I should be redirected to the products page ... passed in 0.04908s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase></testsuite>

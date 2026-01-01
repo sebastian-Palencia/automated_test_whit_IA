@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite time="1.2001197338104248" tests='1' skipped='0'
+name="Webpurchase" failures='0' errors='0'><testcase time="1.2001197338104248" name="Successful_Purchase_With_Multiple_Items" status="passed"
+         classname="Purchase_Flow" >
+            <system-out>
+            <![CDATA[
+            @scenario.begin
+                
+                scenario: Successful Purchase with multiple items
+e                given I access the SauceDemo login page "https://www.saucedemo.com/" ... passed in 0.3969s 
+                when I enter the username "standard_user" and the password "secret_sauce" ... passed in 0.2437s 
+                when I click the login button ... passed in 0.06828s 
+                    |item_name
+                    |Sauce Labs Backpack|Sauce Labs Bike Light
+                when I add the following items to the cart: ... passed in 0.1022s 
+                when I go to the shopping cart ... passed in 0.05279s 
+                when I search for the checkout button and clicking it ... passed in 0.0507s 
+                    |first_name|last_name|zip_code
+                    |John
+                    |Doe
+                    |12345
+                when I enter my shipping information: ... passed in 0.1646s 
+                when I click the continue button ... passed in 0.0505s 
+                when I click the finish button ... passed in 0.04407s 
+                then I should see the order confirmation with message "Thank you for your order!" ... passed in 0.02632s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase></testsuite>

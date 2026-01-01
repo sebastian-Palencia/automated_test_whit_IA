@@ -97,6 +97,13 @@ Ensure your Appium server is running and a device/emulator is connected.
 poetry run behavex features/mobile -t mobile --output-folder=output_mobile
 ```
 
+## Example Reports
+
+You can view the example reports generated from previous executions in the following directories:
+
+-   **Web Reports**: [`output_web/report.html`](output_web/report.html)
+-   **Mobile Reports**: [`output_mobile/report.html`](output_mobile/report.html)
+
 ## 🧠 AI Analysis Example
 
 If a test fails, the report will include an AI-generated diagnosis:

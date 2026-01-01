@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite time="13.410220861434937" tests='4' skipped='0'
+name="Weblogin_Validation" failures='1' errors='0'><testcase time="0.7754395008087158" name="Invalid_Login_Attempts_--_@1.2_" status="passed"
+         classname="Login_Validation" >
+            <system-out>
+            <![CDATA[
+            @scenario.begin
+                
+                scenario: Invalid Login Attempts -- @1.2 
+e                given I access the SauceDemo login page "https://www.saucedemo.com/" ... passed in 0.4254s 
+                when I enter the username "standard_user" and the password "wrong_pass" ... passed in 0.2481s 
+                when I click the login button ... passed in 0.06539s 
+                then I should see an error message "Epic sadface: Username and password do not match any user in this service" ... passed in 0.03651s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase><testcase time="0.8936758041381836" name="Invalid_Login_Attempts_--_@1.3_" status="passed"
+         classname="Login_Validation" >
+            <system-out>
+            <![CDATA[
+            @scenario.begin
+                
+                scenario: Invalid Login Attempts -- @1.3 
+e                given I access the SauceDemo login page "https://www.saucedemo.com/" ... passed in 0.5989s 
+                when I enter the username "" and the password "secret_sauce" ... passed in 0.2014s 
+                when I click the login button ... passed in 0.06186s 
+                then I should see an error message "Epic sadface: Username is required" ... passed in 0.03151s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase><testcase time="0.7173151969909668" name="Invalid_Login_Attempts_--_@1.4_" status="passed"
+         classname="Login_Validation" >
+            <system-out>
+            <![CDATA[
+            @scenario.begin
+                
+                scenario: Invalid Login Attempts -- @1.4 
+e                given I access the SauceDemo login page "https://www.saucedemo.com/" ... passed in 0.4069s 
+                when I enter the username "standard_user" and the password "" ... passed in 0.2192s 
+                when I click the login button ... passed in 0.05326s 
+                then I should see an error message "Epic sadface: Password is required" ... passed in 0.03794s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase><testcase time="11.02379035949707" name="Invalid_Login_Attempts_--_@1.1_" status="error"
+         classname="Login_Validation" >
+            <failure type="AssertionError" message="Message: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;h3[data-test='error']&quot;}&#10;                                  (Session info: chrome-headless-shell=120.0.6099.109); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception&#10;                                Stacktrace:&#10;                                #0 0x5acf857b3f83 &lt;unknown&gt;&#10;                                #1 0x5acf8546ccf7 &lt;unknown&gt;&#10;                                #2 0x5acf854bc99e &lt;unknown&gt;&#10;                                #3 0x5acf854bcaa1 &lt;unknown&gt;&#10;                                #4 0x5acf85507d64 &lt;unknown&gt;&#10;                                #5 0x5acf854e60dd &lt;unknown&gt;&#10;                                #6 0x5acf85505006 &lt;unknown&gt;&#10;                                #7 0x5acf854e5e53 &lt;unknown&gt;&#10;                                #8 0x5acf854addd4 &lt;unknown&gt;&#10;                                #9 0x5acf854af1de &lt;unknown&gt;&#10;                                #10 0x5acf85778531 &lt;unknown&gt;&#10;                                #11 0x5acf8577c455 &lt;unknown&gt;&#10;                                #12 0x5acf85764f55 &lt;unknown&gt;&#10;                                #13 0x5acf8577d0ef &lt;unknown&gt;&#10;                                #14 0x5acf8574899f &lt;unknown&gt;&#10;                                #15 0x5acf857a1008 &lt;unknown&gt;&#10;                                #16 0x5acf857a11d7 &lt;unknown&gt;&#10;                                #17 0x5acf857b3124 &lt;unknown&gt;&#10;                                #18 0x7efeebcfaac3 &lt;unknown&gt;">
+                    <![CDATA[ Failing step: then I should see an error message "Epic sadface: Sorry, this user has been locked out." ... error in 10.07s  Location:features/web/login_validation.feature
+                        Traceback (most recent call last):
+
+                  File "/usr/local/lib/python3.11/site-packages/behave/model.py", line 1991, in run
+    match.run(runner.context)
+
+                  File "/usr/local/lib/python3.11/site-packages/behave/matchers.py", line 105, in run
+    self.func(context, *args, **kwargs)
+
+                  File "steps/login_steps.py", line 35, in step_impl
+    actual_message = context.inventory_page.get_error_message()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+                  File "/app/src/pages/web/inventory_page.py", line 22, in get_error_message
+    return self.driver.find_element(*self.ERROR_SPAN).text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+                  File "/usr/local/lib/python3.11/site-packages/selenium/webdriver/remote/webdriver.py", line 802, in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+                  File "/usr/local/lib/python3.11/site-packages/selenium/webdriver/remote/webdriver.py", line 432, in execute
+    self.error_handler.check_response(response)
+
+                  File "/usr/local/lib/python3.11/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+
+                selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"css selector","selector":"h3[data-test='error']"}
+  (Session info: chrome-headless-shell=120.0.6099.109); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Stacktrace:
+#0 0x5acf857b3f83 <unknown>
+#1 0x5acf8546ccf7 <unknown>
+#2 0x5acf854bc99e <unknown>
+#3 0x5acf854bcaa1 <unknown>
+#4 0x5acf85507d64 <unknown>
+#5 0x5acf854e60dd <unknown>
+#6 0x5acf85505006 <unknown>
+#7 0x5acf854e5e53 <unknown>
+#8 0x5acf854addd4 <unknown>
+#9 0x5acf854af1de <unknown>
+#10 0x5acf85778531 <unknown>
+#11 0x5acf8577c455 <unknown>
+#12 0x5acf85764f55 <unknown>
+#13 0x5acf8577d0ef <unknown>
+#14 0x5acf8574899f <unknown>
+#15 0x5acf857a1008 <unknown>
+#16 0x5acf857a11d7 <unknown>
+#17 0x5acf857b3124 <unknown>
+#18 0x7efeebcfaac3 <unknown>
+                    ]]>
+                </failure><system-out>
+            <![CDATA[
+            @scenario.begin
+                
+                scenario: Invalid Login Attempts -- @1.1 
+e                given I access the SauceDemo login page "https://www.saucedemo.com/" ... passed in 0.5561s 
+                when I enter the username "standard_user" and the password "secret_sauce" ... passed in 0.2911s 
+                when I click the login button ... passed in 0.1048s 
+                then I should see an error message "Epic sadface: Sorry, this user has been locked out." ... error in 10.07s 
+@scenario.end
+            ----------------------------------------------------------------------------------------------------
+            ]]>
+            </system-out>
+        </testcase></testsuite>
